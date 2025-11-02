@@ -1,0 +1,20 @@
+{% extends 'users/base.html' %}
+{% block title %}Welcome | MyShop{% endblock %}
+{% block content %}
+
+<div class="text-center py-5">
+  <h1 class="display-4 mb-3">Welcome to My Django Project<span class="text-primary">MyShop</span> 🛍️</h1>
+  <p class="lead mb-4">This project covers the requirements of lab 5 & 6</p>
+
+  {% if user.is_authenticated %}
+    <p class="fs-5">Welcome {{ user.username }} 👋</p>
+    <a href="/api/products/" class="btn btn-success btn-lg">Show products</a>
+  {% else %}
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-4">Login</a>
+      <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg px-4">Create an account</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}
