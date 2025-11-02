@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Orders</h2>
+<ul>
+  {% for order in orders %}
+    <li>
+      Order #{{ order.id }} - {{ order.status }} - Total: ${{ order.get_total_price }}
+    </li>
+  {% empty %}
+    <li>No orders yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

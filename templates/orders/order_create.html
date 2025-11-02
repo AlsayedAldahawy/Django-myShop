@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Order</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>Product ID:</label>
+  <input type="number" name="product_id" required><br>
+  <label>Quantity:</label>
+  <input type="number" name="quantity" value="1" min="1"><br>
+  <button type="submit">Order Now</button>
+</form>
+{% endblock %}

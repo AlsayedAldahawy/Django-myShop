@@ -1,10 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User
+from .models import CustomUser
 
 
-@admin.register(User)
+@admin.register(CustomUser)
 class UserAdmin(BaseUserAdmin):
-    fieldsets = BaseUserAdmin.fieldsets + (
-    ('Role', {'fields': ('role',)}),
-    )
+    fieldsets = BaseUserAdmin.fieldsets + (("Role", {"fields": ("role",)}),)

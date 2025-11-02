@@ -1,14 +1,14 @@
-from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.db import models
 
 
-class User(AbstractUser):
+class CustomUser(AbstractUser):
     ROLE_CHOICES = (
-    ('client', 'Client'),
-    ('admin', 'Admin'),
+        ("client", "Client"),
+        ("seller", "Seller"),
+        ("admin", "Admin"),
     )
-    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='client')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="client")
 
-
-    def is_admin(self):
-        return self.role == 'admin' or self.is_superuser
+    def __str__(self):
+        return self.username

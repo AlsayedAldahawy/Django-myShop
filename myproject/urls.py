@@ -34,10 +34,11 @@ router.register(r"products", ProductViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("accounts/", include("django.contrib.auth.urls")),
     path("users/", include("users.urls")),
     path("products/", include("products.urls")),
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("", home_view, name="home"),
+    path("orders/", include("orders.urls")),
+    path("api/", include(router.urls)),
 ]
